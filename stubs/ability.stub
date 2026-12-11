@@ -26,6 +26,14 @@ class {{ class }} extends Ability
     }
 
     /**
+     * The category this ability belongs to.
+     */
+    public function category(): ?string
+    {
+        return 'site';
+    }
+
+    /**
      * Execute the ability with the given input.
      *
      * @param  array<string, mixed>  $input
@@ -33,6 +41,6 @@ class {{ class }} extends Ability
      */
     public function execute(array $input): mixed
     {
-        //
+        return null;
     }
 }
