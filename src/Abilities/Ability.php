@@ -58,7 +58,8 @@ abstract class Ability
      * The category this ability belongs to.
      *
      * Must be a registered category slug. WordPress registers "site" and
-     * "user", plus "content" on 7.2+.
+     * "user", plus "content" on 7.2+. Register your own categories in the
+     * `categories` key of config/ai-wordpress.php.
      */
     public function category(): ?string
     {

@@ -134,6 +134,17 @@ Add your ability classes to `config/ai-wordpress.php`:
 
 Every ability must belong to a registered category. Override `category()` to choose one (the default is `site`). WordPress registers `site` and `user`, plus `content` on WordPress 7.2+.
 
+Register your own categories in `config/ai-wordpress.php`:
+
+```php
+'categories' => [
+    'app' => [
+        'label' => 'App',
+        'description' => 'Abilities provided by this application.',
+    ],
+],
+```
+
 ### Ability names
 
 The default name is derived from the root namespace and class name:
