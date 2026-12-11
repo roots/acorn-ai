@@ -14,10 +14,7 @@ class AcornAiServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(
-            __DIR__.'/../config/ai-wordpress.php',
-            'ai-wordpress'
-        );
+        $this->mergeConfigFrom(__DIR__ . '/../config/ai-wordpress.php', 'ai-wordpress');
 
         $this->populateEnvironment();
     }
@@ -55,11 +52,11 @@ class AcornAiServiceProvider extends ServiceProvider
             ]);
 
             $this->publishes([
-                __DIR__.'/../config/ai-wordpress.php' => $this->app->configPath('ai-wordpress.php'),
+                __DIR__ . '/../config/ai-wordpress.php' => $this->app->configPath('ai-wordpress.php'),
             ], ['ai-wordpress', 'ai-wordpress-config']);
 
             $this->publishes([
-                __DIR__.'/../stubs/ability.stub' => $this->app->basePath('stubs/ability.stub'),
+                __DIR__ . '/../stubs/ability.stub' => $this->app->basePath('stubs/ability.stub'),
             ], 'ai-stubs');
         }
 
@@ -80,16 +77,19 @@ class AcornAiServiceProvider extends ServiceProvider
                 /** @var Ability $ability */
                 $ability = $this->app->make($abilityClass);
 
-                wp_register_ability($ability->name(), array_filter([
-                    'label' => $ability->label(),
-                    'description' => $ability->description(),
-                    'execute_callback' => fn (array $input) => $ability->execute($input),
-                    'permission_callback' => fn () => $ability->permission(),
-                    'category' => $ability->category(),
-                    'input_schema' => $ability->inputSchema() ?: null,
-                    'output_schema' => $ability->outputSchema() ?: null,
-                    'meta' => $ability->meta() ?: null,
-                ], fn ($value) => $value !== null));
+                wp_register_ability($ability->name(), array_filter(
+                    [
+                        'label' => $ability->label(),
+                        'description' => $ability->description(),
+                        'execute_callback' => $ability->execute(...),
+                        'permission_callback' => $ability->permission(...),
+                        'category' => $ability->category(),
+                        'input_schema' => $ability->inputSchema() ?: null,
+                        'output_schema' => $ability->outputSchema() ?: null,
+                        'meta' => $ability->meta() ?: null,
+                    ],
+                    fn ($value) => $value !== null,
+                ));
             }
         });
     }
