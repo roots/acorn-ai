@@ -1,0 +1,18 @@
+php-version = "8.4"
+
+[source]
+paths = ["src/", "config/"]
+
+[formatter]
+excludes = ["config/"] # keep Laravel-style config comment blocks
+print-width = 120
+null-type-hint = "question"
+space-before-arrow-function-parameter-list-parenthesis = true
+space-after-logical-not-unary-prefix-operator = true
+sort-uses = true
+
+[linter.rules]
+literal-named-argument = { enabled = false } # too noisy with WordPress and Laravel helpers
+no-shorthand-ternary = { enabled = false }
+prefer-static-closure = { enabled = false }
+strict-types = { enabled = false }
