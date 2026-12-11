@@ -60,7 +60,28 @@ class AcornAiServiceProvider extends ServiceProvider
             ], 'ai-stubs');
         }
 
+        if (! function_exists('wp_register_ability')) {
+            return;
+        }
+
+        $this->registerCategories();
         $this->registerAbilities();
+    }
+
+    /**
+     * Register configured ability categories with the WordPress Abilities API.
+     */
+    protected function registerCategories(): void
+    {
+        add_action('wp_abilities_api_categories_init', function (): void {
+            foreach ($this->app['config']->get('ai-wordpress.categories', []) as $slug => $category) {
+                if (wp_has_ability_category($slug)) {
+                    continue;
+                }
+
+                wp_register_ability_category($slug, $category);
+            }
+        });
     }
 
     /**
@@ -68,10 +89,6 @@ class AcornAiServiceProvider extends ServiceProvider
      */
     protected function registerAbilities(): void
     {
-        if (! function_exists('wp_register_ability')) {
-            return;
-        }
-
         add_action('wp_abilities_api_init', function (): void {
             foreach ($this->app['config']->get('ai-wordpress.abilities', []) as $abilityClass) {
                 /** @var Ability $ability */
