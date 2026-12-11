@@ -45,9 +45,9 @@ class AbilityListCommand extends Command
 
         foreach ($abilities as $ability) {
             $rows[] = [
-                $ability->name,
-                $ability->label ?? '',
-                $ability->category ?? '—',
+                $ability->get_name(),
+                $ability->get_label(),
+                $ability->get_category(),
             ];
         }
 

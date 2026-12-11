@@ -72,7 +72,7 @@ The WordPress Abilities API (WordPress 6.9+) provides a standardized way to defi
 ### Creating an ability
 
 ```shell
-wp acorn make:ability CreatePost
+wp acorn make:ability CreatePostAbility
 ```
 
 This generates `app/Ai/Abilities/CreatePostAbility.php`:
@@ -94,6 +94,11 @@ class CreatePostAbility extends Ability
     public function description(): string
     {
         return 'Creates a new WordPress post with the given title and content.';
+    }
+
+    public function category(): ?string
+    {
+        return 'content';
     }
 
     public function execute(array $input): mixed
@@ -125,6 +130,10 @@ Add your ability classes to `config/ai-wordpress.php`:
 ],
 ```
 
+### Categories
+
+Every ability must belong to a registered category. Override `category()` to choose one (the default is `site`). WordPress registers `site` and `user`, plus `content` on WordPress 7.2+.
+
 ### Ability names
 
 The default name is derived from the root namespace and class name:
@@ -150,6 +159,19 @@ Override `permission()` to control access. Return `true`, `false`, or a `WP_Erro
 public function permission(): bool|\WP_Error
 {
     return current_user_can('edit_posts');
+}
+```
+
+### REST API
+
+Abilities are only available over the REST API when `show_in_rest` is set in `meta()`:
+
+```php
+public function meta(): array
+{
+    return [
+        'show_in_rest' => true,
+    ];
 }
 ```
 
@@ -179,7 +201,7 @@ This example shows a realistic ability that uses `laravel/ai` under the hood to 
 **Generate the class:**
 
 ```shell
-wp acorn make:ability SummarizePost
+wp acorn make:ability SummarizePostAbility
 ```
 
 **`app/Ai/Abilities/SummarizePostAbility.php`:**
@@ -247,9 +269,15 @@ class SummarizePostAbility extends Ability
         ];
     }
 
+    public function category(): ?string
+    {
+        return 'content';
+    }
+
     public function meta(): array
     {
         return [
+            'show_in_rest' => true,
             'mcp' => ['public' => true],
         ];
     }

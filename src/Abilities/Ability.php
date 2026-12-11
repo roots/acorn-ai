@@ -57,11 +57,12 @@ abstract class Ability
     /**
      * The category this ability belongs to.
      *
-     * Must be a registered category slug (e.g. "content", "site", "user").
+     * Must be a registered category slug. WordPress registers "site" and
+     * "user", plus "content" on 7.2+.
      */
     public function category(): ?string
     {
-        return null;
+        return 'site';
     }
 
     /**
@@ -87,8 +88,9 @@ abstract class Ability
     /**
      * Additional metadata for the ability.
      *
-     * Use ['mcp' => ['public' => true]] to expose this ability via the
-     * WordPress MCP Adapter plugin when it is active.
+     * Use ['show_in_rest' => true] to expose this ability via the REST API,
+     * and ['mcp' => ['public' => true]] to expose it via the WordPress MCP
+     * Adapter plugin when it is active.
      *
      * @return array<string, mixed>
      */

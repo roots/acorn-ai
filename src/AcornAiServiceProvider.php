@@ -81,7 +81,7 @@ class AcornAiServiceProvider extends ServiceProvider
                     [
                         'label' => $ability->label(),
                         'description' => $ability->description(),
-                        'execute_callback' => $ability->execute(...),
+                        'execute_callback' => fn (mixed $input = null) => $ability->execute($input ?? []),
                         'permission_callback' => $ability->permission(...),
                         'category' => $ability->category(),
                         'input_schema' => $ability->inputSchema() ?: null,
