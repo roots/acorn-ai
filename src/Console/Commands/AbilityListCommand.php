@@ -35,7 +35,7 @@ class AbilityListCommand extends Command
 
         $abilities = wp_get_abilities();
 
-        if (empty($abilities)) {
+        if ($abilities === []) {
             $this->components->info('No abilities are currently registered.');
 
             return;

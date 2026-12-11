@@ -25,7 +25,7 @@
         "laravel/ai": "*"
     },
     "require-dev": {
-        "laravel/pint": "^1.13",
+        "carthage-software/mago": "1.65.1",
         "roots/acorn": "^5.0"
     },
     "extra": {
@@ -34,6 +34,11 @@
                 "Roots\\AcornAi\\AcornAiServiceProvider"
             ]
         }
+    },
+    "scripts": {
+        "format": "mago format --check",
+        "format:fix": "mago format",
+        "lint": "mago lint"
     },
     "config": {
         "sort-packages": true
