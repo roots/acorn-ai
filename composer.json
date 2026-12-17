@@ -25,7 +25,7 @@
         "laravel/ai": "*"
     },
     "require-dev": {
-        "carthage-software/mago": "1.65.1",
+        "carthage-software/mago": "1.66.3",
         "roots/acorn": "^5.0"
     },
     "extra": {
